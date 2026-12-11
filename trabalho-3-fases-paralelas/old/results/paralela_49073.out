@@ -1,0 +1,22 @@
+Data: Tue Dec  1 09:27:23 -03 2026
+Nós utilizados: atlantica[03-04]
+Processos MPI: 2
+HT: não utilizado
+Repetição 1
+Dimensão: 4000 x 4000
+Iterações: 2000
+Processos MPI: 2
+Maior diferença final: 0.01209735
+Tempo paralelo: 301.216137 segundos
+Repetição 2
+Dimensão: 4000 x 4000
+Iterações: 2000
+Processos MPI: 2
+Maior diferença final: 0.01209735
+Tempo paralelo: 301.028528 segundos
+Repetição 3
+Dimensão: 4000 x 4000
+Iterações: 2000
+Processos MPI: 2
+Maior diferença final: 0.01209735
+Tempo paralelo: 301.008939 segundos

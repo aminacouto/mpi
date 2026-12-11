@@ -1,0 +1,34 @@
+Data: Sat Dec  5 13:12:31 -03 2026
+Nós utilizados: atlantica[07-10]
+Processos MPI: 16
+HT: não utilizado
+Repetição 1
+Metodo: Conducao de calor nao linear
+Dimensao: 8000 x 8000
+Alfa: 0.0100
+Tolerancia: 0.10000000
+Processos MPI: 16
+Iteracoes realizadas: 288
+Maior diferenca final: 0.09989688
+Condicao de parada: tolerancia atingida
+Tempo paralelo: 98.580708 segundos
+Repetição 2
+Metodo: Conducao de calor nao linear
+Dimensao: 8000 x 8000
+Alfa: 0.0100
+Tolerancia: 0.10000000
+Processos MPI: 16
+Iteracoes realizadas: 288
+Maior diferenca final: 0.09989688
+Condicao de parada: tolerancia atingida
+Tempo paralelo: 97.753775 segundos
+Repetição 3
+Metodo: Conducao de calor nao linear
+Dimensao: 8000 x 8000
+Alfa: 0.0100
+Tolerancia: 0.10000000
+Processos MPI: 16
+Iteracoes realizadas: 288
+Maior diferenca final: 0.09989688
+Condicao de parada: tolerancia atingida
+Tempo paralelo: 97.829656 segundos

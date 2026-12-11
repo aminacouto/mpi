@@ -1,0 +1,249 @@
+TRABALHO 3 - MODELO DE FASES PARALELAS
+Problema da placa de calor 2D - Método de Jacobi
+
+O problema consiste em calcular a distribuição de temperatura
+em uma placa bidimensional utilizando o método de Jacobi.
+
+A placa é representada por uma matriz N x N, com as seguintes
+condições iniciais e de contorno:
+
+- Borda superior: 100 °C, exceto os cantos.
+- Bordas laterais e inferior: 0 °C.
+- Temperatura inicial dos pontos internos: 0 °C.
+
+A temperatura de cada ponto interno é calculada pela média
+das temperaturas dos quatro vizinhos.
+
+Cada iteração corresponde a uma atualização completa dos
+pontos internos da placa, utilizando as temperaturas da
+iteração anterior.
+
+Foi definido um número fixo de iterações para garantir a
+mesma carga computacional nas versões sequencial e paralela.
+
+
+EXPERIMENTO 1 - VARIAÇÃO DA DIMENSÃO DA PLACA
+------------------------------------------------------------
+
+Objetivo:
+Verificar o comportamento do tempo de execução ao aumentar
+a dimensão da placa, mantendo constante o número de iterações.
+
+Versão: Sequencial inicial
+Número de iterações fixo: 10
+
+Dimensão       Total de pontos   Iterações   Tempo CPU (s)   Maior diferença
+-----------------------------------------------------------------------------
+5 x 5                       25          10        0.000591        0.39215088
+20 x 20                    400          10        0.000352        2.40268707
+80 x 80                  6.400          10        0.002396        2.40268707
+100 x 100               10.000          10        0.003664        2.40268707
+1000 x 1000          1.000.000          10        0.297425        2.40268707
+4000 x 4000         16.000.000          10        4.070656        2.40268707
+
+Observações:
+- O tempo de execução aumenta conforme a dimensão da placa.
+- O crescimento esperado é quadrático em relação à dimensão
+  lateral da placa, mantendo as iterações constantes.
+
+
+EXPERIMENTO 2 - VARIAÇÃO DO NÚMERO DE ITERAÇÕES
+------------------------------------------------------------
+
+Objetivo:
+Verificar o comportamento do tempo de execução ao aumentar
+o número de iterações, mantendo constante a dimensão da placa.
+
+Versão: Sequencial inicial
+Dimensão fixa: 1000 x 1000 (1.000.000 de pontos)
+
+Dimensão       Iterações   Tempo CPU (s)   Maior diferença
+----------------------------------------------------------
+1000 x 1000           10        0.297425        2.40268707
+1000 x 1000           20        0.530326        1.21052443
+1000 x 1000           80        1.963169        0.30190228
+1000 x 1000          100        2.577694        0.24213908
+1000 x 1000          400        9.526924        0.06049864
+
+Observações:
+- O tempo de execução cresce aproximadamente de forma linear
+  em relação ao número de iterações.
+- A maior diferença de temperatura diminui conforme aumenta
+  o número de iterações.
+- É possível aumentar a carga computacional sem modificar
+  a equação utilizada.
+
+Complexidade computacional: O(N² x I)
+N: dimensão lateral da placa.
+I: número de iterações.
+
+
+EXPERIMENTO 3 - DEFINIÇÃO DA CARGA COMPUTACIONAL
+------------------------------------------------------------
+
+Objetivo:
+Definir uma dimensão de placa e um número de iterações que
+resultem em um tempo sequencial de aproximadamente 10 minutos.
+
+Versão: Sequencial com troca de ponteiros
+
+Job ID  Nó           Dimensão     Iterações  Tempo (s)    Maior diferença
+--------------------------------------------------------------------------
+48736   atlantica06  1000 x 1000        400     5.896902       0.06049864
+48741   atlantica07  1000 x 1000       1000    17.437842       0.02419263
+48746   atlantica03  4000 x 4000       2000   552.554767       0.01209735
+
+
+
+
+EXPERIMENTO - COMPARAÇÃO DOS MÉTODOS NUMÉRICOS
+
+Objetivo:
+Avaliar métodos numéricos com maior custo computacional
+por iteração, mantendo a estrutura do modelo de fases
+paralelas.
+
+Número de iterações: 1
+
+Método                 Dimensão       Tempo (s)    Maior diferença
+--------------------------------------------------------------------
+Jacobi 5 pontos        4000 x 4000     0.251254      25.00000000
+Jacobi 9 pontos        4000 x 4000     0.370925      30.00000000
+Jacobi 5 pontos        8000 x 8000    ~1.000000      25.00000000
+Gray-Scott             8000 x 8000     2.488537       0.14625000
+Calor não linear       8000 x 8000     5.134900      38.26069149
+
+Observações:
+
+- O Jacobi de 9 pontos apresentou um aumento de 47,6%
+  no tempo de execução em relação ao Jacobi de 5 pontos.
+
+- O Gray-Scott apresentou maior custo computacional,
+  porém necessita de quatro matrizes.
+
+- A condução de calor não linear apresentou o maior
+  tempo de execução entre os métodos testados.
+
+- A condução não linear mantém a estrutura de duas
+  matrizes e a comunicação entre processos vizinhos.
+
+- As diferenças obtidas são consistentes com os valores
+  esperados para a primeira iteração de cada método.
+
+- Os resultados ainda são preliminares.
+
+
+
+
+EXPERIMENTO - DEFINIÇÃO DA CARGA COMPUTACIONAL
+Condução de calor não linear com condição de parada
+
+Parâmetros:
+Alfa: 0.01
+Tolerância: 0.1
+Máximo de iterações: 10000
+
+Dimensão       Iterações   Maior diferença   Tempo (s)
+--------------------------------------------------------
+1000 x 1000          288       0.09989688    22.562316
+5000 x 5000      A medir          A medir     A medir
+
+Observações:
+- A execução foi encerrada ao atingir a tolerância.
+- O número de iterações é determinado durante a execução.
+- A condição de parada é verificada a cada iteração.
+- A dimensão de 5000 x 5000 foi selecionada para buscar
+  um tempo sequencial de aproximadamente 10 minutos.
+
+
+
+
+
+IMPLEMENTAÇÃO PARALELA - MODELO DE FASES PARALELAS
+------------------------------------------------------------
+
+- Distribuição das linhas internas da matriz entre os
+  processos MPI.
+- Distribuição das linhas restantes para balanceamento
+  da carga computacional.
+- Alocação dinâmica das matrizes locais.
+- Utilização de duas linhas auxiliares (halo cells).
+- Identificação dos processos vizinhos.
+- Comunicação utilizando MPI_Sendrecv.
+- Atualização das matrizes locais por troca de ponteiros.
+- Medição do tempo utilizando MPI_Wtime.
+- Utilização de MPI_Reduce com MPI_MAX para obter o maior
+  tempo de execução e a maior diferença final de temperatura.
+
+Fases do algoritmo:
+
+Fase 1 - Comunicação das linhas de fronteira entre vizinhos.
+Fase 2 - Computação paralela das temperaturas locais.
+Fase 3 - Atualização das matrizes locais por troca de ponteiros.
+
+As fases são repetidas até completar as 2000 iterações.
+
+
+------------------------------------------------------------
+EXPERIMENTO 4 - DESEMPENHO SEQUENCIAL E PARALELO
+------------------------------------------------------------
+
+Objetivo:
+Avaliar o desempenho da implementação paralela utilizando
+diferentes quantidades de processos MPI, mantendo a carga
+computacional constante (escalabilidade forte).
+
+Data: 01/12/2026
+Cluster: Atlântica
+Dimensão: 4000 x 4000
+Iterações: 2000
+Repetições por configuração: 3
+Hyper-Threading: não utilizado
+Alocação dos nós: exclusiva
+Compilação: sem otimização explícita
+
+
+TEMPOS DE EXECUÇÃO (SEGUNDOS)
+
+Processos   Tempo 1      Tempo 2      Tempo 3      Média
+-------------------------------------------------------------
+1 (Seq.)    554.538835   554.008890   555.533860   554.693862
+2           301.216137   301.028528   301.008939   301.084535
+4           196.253756   196.064054   196.237457   196.185089
+8           122.760067   122.701703   122.671141   122.710970
+16           90.064836    89.798786    89.404609    89.756077
+32           73.711717    73.677628    73.729326    73.706224
+
+Processos   Maior diferença final
+----------------------------------
+1 (Seq.)               0.01209735
+2                      0.01209735
+4                      0.01209735
+8                      0.01209735
+16                     0.01209735
+32                     0.01209735
+
+Todas as configurações apresentaram a mesma maior diferença
+final de temperatura nas três repetições.
+
+
+- O tempo de execução diminuiu conforme o aumento da
+  quantidade de processos MPI.
+- Os tempos apresentaram pouca variação entre as repetições.
+- O menor tempo foi obtido com 32 processos.
+- A carga computacional permaneceu constante.
+- A maior diferença final foi igual em todas as execuções,
+  indicando consistência entre as implementações.
+- A execução com 2 processos utilizou somente 2 nós.
+- As execuções com 4, 8, 16 e 32 processos utilizaram 4 nós.
+
+
+
+
+paralela
+teste da cond de parada
+
+Gerar txt cod numerado:
+nl -ba cond-não-linear-seq.c > sequencial_numerado.txt
+nl -ba cond-n-linear-paralela.c > paralela_numerado.
+txt

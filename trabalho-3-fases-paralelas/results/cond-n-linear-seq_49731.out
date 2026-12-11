@@ -1,0 +1,30 @@
+Data: Sat Dec  5 11:43:10 -03 2026
+No: atlantica01
+HT: não utilizado
+Repetição 1
+Metodo: Conducao de calor nao linear
+Dimensao: 8000 x 8000
+Alfa: 0.0100
+Tolerancia: 0.10000000
+Iteracoes realizadas: 288
+Maior diferenca final: 0.09989688
+Condicao de parada: tolerancia atingida
+Tempo de execucao: 1431.903103 segundos
+Repetição 2
+Metodo: Conducao de calor nao linear
+Dimensao: 8000 x 8000
+Alfa: 0.0100
+Tolerancia: 0.10000000
+Iteracoes realizadas: 288
+Maior diferenca final: 0.09989688
+Condicao de parada: tolerancia atingida
+Tempo de execucao: 1465.860514 segundos
+Repetição 3
+Metodo: Conducao de calor nao linear
+Dimensao: 8000 x 8000
+Alfa: 0.0100
+Tolerancia: 0.10000000
+Iteracoes realizadas: 288
+Maior diferenca final: 0.09989688
+Condicao de parada: tolerancia atingida
+Tempo de execucao: 1467.588256 segundos
